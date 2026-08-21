@@ -4,15 +4,15 @@ module.exports = {
   mysql: {
     host: '127.0.0.1',
     port: 3306,
-    user: 'root',
-    password: '175239Qq!',
-    database: 'test',
+    user: process.env.MYSQL_USER,
+    password: process.env.MYSQL_PASSWORD,
+    database: process.env.MYSQL_DATABASE,
     pool: 1000,
     timeout: 60000,
     charset: 'utf8mb4',
     multipleStatements: true,
     connectionLimit: 1000,
-    showSql: true // 使用BaseModel的才有效，打印sql
+    showSql: process.env.MYSQL_SHOW_SQL === 'true' // 使用BaseModel的才有效，打印sql
   },
 
   redis: {
@@ -26,8 +26,8 @@ module.exports = {
     protocol: 'amqp',
     host: 'localhost',
     port: '5672'
-    // login: 'admin',
-    // password: 'rabbitmq@jiatui',
-    // vhost: ''
+    // login: process.env.RABBITMQ_USER,
+    // password: process.env.RABBITMQ_PASSWORD,
+    // vhost: process.env.RABBITMQ_VHOST
   }
 }

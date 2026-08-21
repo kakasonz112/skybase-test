@@ -14,21 +14,24 @@
     "cz": "conventional-changelog -p atom -i CHANGELOG.md -s -r 0 && git add . && git status && git cz",
     "push": "npm version patch && npm publish . && git push",
     "test": "nyc --reporter=html mocha ./tests/*.js",
-    "demo1": "nodemon demo/1-simple/index.js",
-    "demo2": "nodemon demo/2-api-register/index.js",
-    "demo3": "nodemon demo/3-full-module/index.js",
-    "demo4": "nodemon demo/4-api-to-file/index.js",
-    "demo5": "nodemon demo/5-mock-api/index.js",
-    "demo6": "nodemon demo/6-sql-test/index.js",
-    "demo7": "nodemon demo/7-token/index.js",
-    "demo8": "nodemon demo/8-test/index.js",
-    "demo9": "nodemon demo/9-mysql-chart/index.js"
+    "demo1": "node tool/run-demo.js 13000 demo/1-simple/index.js",
+    "demo2": "node tool/run-demo.js 13000 demo/2-api-register/index.js",
+    "demo3": "node tool/run-demo.js 13000 demo/3-full-module/index.js",
+    "demo4": "node tool/run-demo.js 8888 demo/4-api-to-file/index.js",
+    "demo5": "node tool/run-demo.js 8888 demo/5-mock-api/index.js",
+    "demo6": "node tool/run-demo.js 13000 demo/6-sql-test/index.js",
+    "demo7": "node tool/run-demo.js 13000 demo/7-token/index.js",
+    "demo8": "node tool/run-demo.js 13000 demo/8-test/index.js",
+    "demo9": "node tool/run-demo.js 13000 demo/9-mysql-chart/index.js"
   },
   "author": "9601698@qq.com",
   "license": "MIT",
   "dependencies": {
     "amqplib": "*",
+    "dotenv": "^16.6.1",
     "figlet": "^1.5.2",
+    "ioredis": "^6.0.0",
+    "j2sql": "^1.9.30",
     "kafka-node": "*",
     "koa": "^3.0.1",
     "koa-better-body": "^3.3.9",
@@ -36,10 +39,15 @@
     "koa-router": "^10.1.1",
     "koa-static": "^5.0.0",
     "koa2-cors": "^2.0.6",
-    "meeko": "*"
+    "meeko": "*",
+    "mockjs": "^1.1.0",
+    "socket.io": "^4.8.3"
   },
   "devDependencies": {
-    "conventional-changelog": "^1.1.0"
+    "conventional-changelog": "^1.1.0",
+    "mocha": "^11.8.0",
+    "nyc": "^18.0.0",
+    "request-promise-native": "^1.0.9"
   },
   "config": {
     "commitizen": {

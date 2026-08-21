@@ -1,7 +1,7 @@
 
 /* global $ redis */
 
-const Config = require('../../../config.js')
+const Config = require('../../../skyconfig.js')
 const Crypto = require('crypto')
 const tokenSaveTime = 3600 * 5 // redis 数据缓存保留时间 单位：秒
 

@@ -6,14 +6,14 @@ module.exports = {
   mysql: {
     host: '127.0.0.1',
     port: 3306,
-    user: 'root',
-    password: '123456',
-    database: 'test',
-    // host: '172.16.0.6',
-    // port: 3306,
-    // user: 'root',
-    // password: 'Xingrui@jiatuimysql',
-    // database: 'aijiatui',
+    user: process.env.MYSQL_USER,
+    password: process.env.MYSQL_PASSWORD,
+    database: process.env.MYSQL_DATABASE,
+    // host: process.env.MYSQL_HOST,
+    // port: Number(process.env.MYSQL_PORT || 3306),
+    // user: process.env.MYSQL_USER,
+    // password: process.env.MYSQL_PASSWORD,
+    // database: process.env.MYSQL_DATABASE,
     pool: 1000,
     timeout: 60000,
     charset: 'utf8mb4',
@@ -39,9 +39,9 @@ module.exports = {
     protocol: 'amqp',
     host: 'localhost',
     port: '5672'
-    // login: 'admin',
-    // password: 'rabbitmq@jiatui',
-    // vhost: ''
+    // login: process.env.RABBITMQ_USER,
+    // password: process.env.RABBITMQ_PASSWORD,
+    // vhost: process.env.RABBITMQ_VHOST
   },
 
   kafka: {

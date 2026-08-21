@@ -6,6 +6,7 @@
  */
 
 const fs = require('fs')
+const fsp = fs.promises
 const Config = require('../config')
 /* global $ */
 
@@ -17,25 +18,63 @@ module.exports = {
   list,
   info,
   update,
-  output
+  output,
+  __test__: {
+    parseApiFileContent,
+    isUnsafePath
+  }
+}
+
+function isUnsafePath (name) {
+  return !name || name.indexOf('..') >= 0
+}
+
+function parseApiFileContent (str) {
+  const raw = String(str || '').trim()
+  if (!raw) {
+    return null
+  }
+
+  try {
+    return JSON.parse(raw)
+  } catch (e) {
+    // not JSON, continue
+  }
+
+  if (raw.startsWith('module.exports')) {
+    const idx = raw.indexOf('=')
+    if (idx >= 0) {
+      const body = raw.slice(idx + 1).trim()
+      try {
+        // Parse simple `module.exports = {...}` content without require cache side effects.
+        // eslint-disable-next-line no-new-func
+        return Function(`"use strict"; return (${body});`)()
+      } catch (e) {
+        return null
+      }
+    }
+  }
+
+  return null
 }
 
 // 返回当前目录中所有的 api 目录结构
 async function list (arg) {
-  if (arg.name.indexOf('..') >= 0) {
+  if (isUnsafePath(arg.name)) {
     return { code: 400, msg: '路径有误' }
   }
 
   let readDir = apiDir + arg.name + '/'
-  let isExist = fs.existsSync(readDir) // 判断目录是否存在
-  if (!isExist) {
+  try {
+    await fsp.access(readDir)
+  } catch (e) {
     return { code: 400, msg: '当前路径不存在' }
   }
-  let tmp = await fs.readdirSync(readDir) // 读取目录下 详情
+  let tmp = await fsp.readdir(readDir) // 读取目录下 详情
   let list = []
   for (let i = 0; i < tmp.length; i++) {
     let fileName = readDir + tmp[i]
-    let fStat = await fs.statSync(fileName)
+    let fStat = await fsp.stat(fileName)
     let isFile = fStat.isFile()
     list.push({ isFile, name: tmp[i] })
   }
@@ -44,28 +83,17 @@ async function list (arg) {
 }
 
 async function info (arg) {
-  if (arg.fileName.indexOf('..') >= 0) {
+  if (isUnsafePath(arg.fileName)) {
     return { code: 400, msg: '路径有误' }
   }
   // 获取某个接口详情
   let readFile = apiDir + arg.fileName
   let obj = null
   try {
-    // 直接读取json文档
-    let data = await fs.readFileSync(readFile)
-    obj = JSON.parse(data.toString())
+    const data = await fsp.readFile(readFile, 'utf8')
+    obj = parseApiFileContent(data)
   } catch (error) {
-    let ok = false
-    try {
-      // 读取 目前api文档
-      obj = require(readFile)
-      ok = true
-    } catch (error) {
-      $.err(error.stack)
-    }
-    if (!ok) {
-      $.err(error.stack)
-    }
+    $.err(error.stack)
   }
   if (obj) {
     if (arg.apiName && obj[arg.apiName]) { // 读取相应接口
@@ -78,7 +106,7 @@ async function info (arg) {
 }
 
 async function update (arg) {
-  if (arg.fileName.indexOf('..') >= 0) {
+  if (isUnsafePath(arg.fileName)) {
     return { code: 400, msg: '路径有误' }
   }
 
@@ -106,7 +134,7 @@ async function update (arg) {
 }
 
 async function output (arg) {
-  if (arg.fileName.indexOf('..') >= 0) {
+  if (isUnsafePath(arg.fileName)) {
     return { code: 400, msg: '路径有误' }
   }
 
@@ -136,14 +164,11 @@ async function output (arg) {
     let tmpDir = apiDir
     for (let i = 0; i < l.length - 1; i++) {
       tmpDir += `/${l[i]}`
-      let isExist = fs.existsSync(tmpDir) // 判断目录是否存在
-      if (!isExist) {
-        await fs.mkdirSync(tmpDir)
-      }
+      await fsp.mkdir(tmpDir, { recursive: true })
     }
   }
 
   let fileStr = `module.exports = ${JSON.stringify(fileInfo, '', '  ')}`
-  await fs.writeFileSync(writeFile, fileStr)
+  await fsp.writeFile(writeFile, fileStr)
   return { code: 0 }
 }

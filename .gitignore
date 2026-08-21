@@ -42,3 +42,8 @@ www/img/*
 .scannerwork
 jtFrontCheck.html
 jtFrontEasyCheck.html
+
+# environment files
+.env
+.env.*
+!.env.example

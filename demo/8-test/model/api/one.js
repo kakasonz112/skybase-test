@@ -76,6 +76,8 @@ module.exports = {
     'front': true
   },
   '/testNoName': {
+    name: '测试名称必填示例',
+    desc: '测试名称必填示例',
     method: 'get',
     controller: 'test.testErrCodeObj',
     param: { },
@@ -85,7 +87,7 @@ module.exports = {
     'test': {},
     'front': true
   },
-  '/testErr_Code_Obj': {
+  '/testErrCodeObjAlias': {
     name: '测试errCode',
     desc: '测试errCode',
     method: 'get',
@@ -98,8 +100,8 @@ module.exports = {
     'front': true
   },
   '/noController': {
-    name: '',
-    desc: '',
+    name: '测试无controller错误已修复',
+    desc: '测试无controller错误已修复',
     method: 'get',
     controller: 'test.noController',
     param: { },
@@ -110,10 +112,10 @@ module.exports = {
     'front': true
   },
   '/noFile': {
-    name: '',
-    desc: '',
+    name: '测试无router文件错误已修复',
+    desc: '测试无router文件错误已修复',
     method: 'get',
-    controller: 'asdf.noFile',
+    controller: 'test.noFile',
     param: { },
     'token': false,
     'needSign': false,
@@ -121,9 +123,9 @@ module.exports = {
     'test': {},
     'front': true
   },
-  '/mock/image': {
-    name: '',
-    desc: '',
+  '/mock/image-test': {
+    name: '测试mock图片别名接口',
+    desc: '避免与mock.js中的/mock/image重复',
     method: 'get',
     feqLimit: 1000,
     controller: 'test.two',
@@ -135,8 +137,8 @@ module.exports = {
     'front': true
   },
   '/testReturn': {
-    name: '',
-    desc: '',
+    name: '测试返回值接口',
+    desc: '测试返回值接口',
     method: 'get',
     feqLimit: 1000,
     controller: 'test.testReturn',

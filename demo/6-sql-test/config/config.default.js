@@ -6,29 +6,29 @@ module.exports = {
   mysql: {
     host: '127.0.0.1',
     port: 3306,
-    user: 'root',
-    password: '123456',
-    database: 'test',
+    user: process.env.MYSQL_USER,
+    password: process.env.MYSQL_PASSWORD,
+    database: process.env.MYSQL_DATABASE,
     pool: 1000,
     timeout: 60000,
     charset: 'utf8mb4',
     multipleStatements: true,
     connectionLimit: 1000,
-    showSql: true // 使用BaseModel的才有效，打印sql
+    showSql: process.env.MYSQL_SHOW_SQL === 'true' // 使用BaseModel的才有效，打印sql
   },
 
   mysqlMain: {
     host: 'localhost',
     port: 3306,
-    user: 'root',
-    password: '123456',
-    database: 'new_super_ip',
+    user: process.env.MYSQL_MAIN_USER,
+    password: process.env.MYSQL_MAIN_PASSWORD,
+    database: process.env.MYSQL_MAIN_DATABASE,
     pool: 1000,
     timeout: 60000,
     charset: 'utf8mb4',
     multipleStatements: true,
     connectionLimit: 1000,
-    showSql: true // 使用BaseModel的才有效，打印sql
+    showSql: process.env.MYSQL_SHOW_SQL === 'true' // 使用BaseModel的才有效，打印sql
   },
 
   redis: {
@@ -49,13 +49,13 @@ module.exports = {
     protocol: 'amqp',
     host: 'localhost',
     port: '5672'
-    // login: 'admin',
-    // password: 'rabbitmq@jiatui',
-    // vhost: ''
+    // login: process.env.RABBITMQ_USER,
+    // password: process.env.RABBITMQ_PASSWORD,
+    // vhost: process.env.RABBITMQ_VHOST
   },
 
   kafka: {
-    host: '10.0.2.31:9092,172.16.64.35:9092',
+    host: '127.0.0.1:9092',
     topic: 'appRequest'
   }
 }

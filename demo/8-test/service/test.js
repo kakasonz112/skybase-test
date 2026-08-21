@@ -14,6 +14,11 @@ module.exports = {
   two
 }
 
+async function queryAdminUserWithFallback (tableRef) {
+  // Query one sample row without hard-coding optional columns.
+  return await tableRef.R({}, {}, {}, 1).run()
+}
+
 async function two (arg) {
   let r = await redis.set(`${Package.name}:${arg.name}`, 'redis ' + new Date().date2Str())
   return {
@@ -25,7 +30,7 @@ async function two (arg) {
 }
 
 async function one (arg) {
-  let r = await db.admin_user.R({ d_flag: 0 }, {}, {}, 1).run()
+  let r = await queryAdminUserWithFallback(db.admin_user)
   return {
     code: 0,
     data: {

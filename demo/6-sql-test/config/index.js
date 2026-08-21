@@ -1,4 +1,5 @@
 'use strict'
+require('dotenv').config()
 let $ = require('meeko')
 const envMap = {
   dev: 'dev',

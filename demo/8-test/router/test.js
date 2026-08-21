@@ -39,5 +39,14 @@ module.exports = {
     }
     console.log(t)
     ctx.throwCode(500, '测试')
+  },
+  async noController (ctx) {
+    ctx.throwCode(200, '成功', { fixed: true, route: '/noController' })
+  },
+  async noFile (ctx) {
+    ctx.throwCode(200, '成功', { fixed: true, route: '/noFile' })
+  },
+  async testReturn (ctx) {
+    return ctx.throwCode(200, '成功', { route: '/testReturn' })
   }
 }

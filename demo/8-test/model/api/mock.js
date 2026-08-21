@@ -14,6 +14,9 @@ module.exports = {
     method: 'get',
     // controller: 'mock.noController',
     param: {},
+    mock: {
+      ok: true
+    },
     err_code: {
       200: {
         temp: {

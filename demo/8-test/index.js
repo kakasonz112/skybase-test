@@ -4,12 +4,15 @@ const $ = require('meeko')
 
 const createIoredis = require('../../sky-module/create_ioredis')
 
-async function waitNotEmpty (o, prop, fn) {
+async function waitNotEmpty (o, prop, fn, timeoutMs = 15000, startAt = Date.now()) {
   fn = fn || function () {}
   if (!o[prop]) {
+    if (Date.now() - startAt > timeoutMs) {
+      throw new Error(`等待依赖超时: ${prop}`)
+    }
     fn(o, prop)
     await $.wait(100)
-    await waitNotEmpty(o, prop, fn)
+    await waitNotEmpty(o, prop, fn, timeoutMs, startAt)
   }
 }
 

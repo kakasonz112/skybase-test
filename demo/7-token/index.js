@@ -12,7 +12,8 @@ config.beforeMount = async () => {
   global.redis = redis
 }
 
+Config.tokenName = '7-token' // set redis save Token key name
+
 sky.start(config, async () => {
-  Config.tokenName = '7-token' // set redis save Token key name
   console.log('项目成功启动')
 })

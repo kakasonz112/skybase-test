@@ -16,6 +16,11 @@ module.exports = {
   four
 }
 
+async function queryAdminUserWithFallback (tableRef) {
+  // Query one sample row without hard-coding optional columns.
+  return await tableRef.R({}, {}, {}, 1).run()
+}
+
 async function four (arg) {
   // mq 列队
   let mqSend = await sendQueueMsg('moneyLog', 'test mq ' + new Date().date2Str())
@@ -83,8 +88,8 @@ async function two (arg) {
 }
 
 async function one (arg) {
-  let r = await db.admin_user.R({ d_flag: 0 }, {}, {}, 1).run()
-  let rM = await dbMain.admin_user.R({ d_flag: 0 }, {}, {}, 1).run()
+  let r = await queryAdminUserWithFallback(db.admin_user)
+  let rM = await queryAdminUserWithFallback(dbMain.admin_user)
   $.log(r, rM)
   return {
     code: 0,

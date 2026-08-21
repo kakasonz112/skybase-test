@@ -8,7 +8,7 @@ module.exports = {
     if (v === val) {
       ctx.ok()
     } else {
-      ctx.throwCode(0, '失败')
+      ctx.throwCode(500, '失败')
     }
   }
 }
